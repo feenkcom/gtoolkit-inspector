@@ -25,7 +25,7 @@ GtActionCreator >> actionBlockSource [
 	vars addAll: behavior allInstVarNames.
 	buttonVariableName := 'button'.
 	index := 0.
-	[ vars includes: buttonVariableName ]
+	[ vars includesSameContentAs: buttonVariableName ]
 		whileTrue: [ index := index + 1.
 			buttonVariableName := 'button' , index printString ].
 	last := ast statements last.
