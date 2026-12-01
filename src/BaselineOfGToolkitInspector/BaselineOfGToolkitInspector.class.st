@@ -86,11 +86,6 @@ BaselineOfGToolkitInspector >> baseline: spec [
 						requires: #(
 							'Filewatcher' 'GToolkitPager' 'GToolkitSpotter' 'GToolkitCompleter'
 							'GToolkit4Pharo' 'GToolkitExamples' 'Unicode') ].
-			self 
-				forPharo13AndNewer: [] 
-				forOlder: [
-					spec package: 'GToolkit-Inspector-Pharo12Extensions' with: [ 
-						spec requires: #('GToolkit-Inspector') ] ]
 							
 	 ]
 ]
