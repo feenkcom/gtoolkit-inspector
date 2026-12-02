@@ -58,7 +58,7 @@ GtExampleGroup >> paintMapWith: m [
 						c horizontal fitContent.
 						c vertical fitContent ];
 					layout: BlLinearLayout vertical alignCenter;
-					background: Color white;
+					background: pane theme default contentBackground;
 					aptitude: BrShadowAptitude;
 					margin: (BlInsets all: 10);
 					padding: (BlInsets
