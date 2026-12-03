@@ -64,8 +64,8 @@ Color >> gtPreviewFor: aView [
 				'HSV saturation:' -> self hsvSaturation .
 				'HSV value:' -> self brightness .
 				'hex:' -> ('#', self asHexString) }.
-			list column title: 'Property'; stencil: [ :assoc | BrColumnCellLabelStencil new text: assoc key asRopedText glamorousRegularFont ].
-			list column title: 'Value'; stencil: [ :assoc | BrColumnCellLabelStencil new text: assoc value asRopedText glamorousRegularFont].
+			list column title: 'Property'; stencil: [ :assoc | BrColumnCellLabelStencil new text: assoc key asRopedText ].
+			list column title: 'Value'; stencil: [ :assoc | BrColumnCellLabelStencil new text: assoc value asRopedText].
 			BlElement new
 				layout: BlFrameLayout new;
 				constraintsDo: [ :c |
@@ -74,7 +74,7 @@ Color >> gtPreviewFor: aView [
 				addChild: (
 					BlElement new
 						aptitude: (BrShadowAptitude new);
-						background: Color white;
+						background: list theme default contentBackground;
 						constraintsDo: [ :c |
 							c frame horizontal alignCenter.
 							c frame vertical alignCenter.
