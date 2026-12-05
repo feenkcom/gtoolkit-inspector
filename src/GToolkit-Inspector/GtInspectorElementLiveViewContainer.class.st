@@ -231,7 +231,7 @@ GtInspectorElementLiveViewContainer >> updateAsElementPreviewView [
 	previewContainer := BlElement new
 			aptitude: BrShadowAptitude;
 			layout: BlLinearLayout new;
-			background: Color white;
+			background: self theme default contentBackground;
 			constraintsDo: [ :c | 
 				c horizontal matchParent.
 				c vertical matchParent ];
