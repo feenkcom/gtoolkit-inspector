@@ -356,11 +356,11 @@ AbstractFileReference >> gtPathFor: aView [
 					ifTrue: [ (GtInspectorAcceptIconStencil new
 							radius: 8;
 							thickness: 2) asElement
-							background: BrGlamorousColors successBackgroundColor ]
+							background: BlTheme default status successBackgroundColor ]
 					ifFalse: [ (BrPlusIconStencil close
 							radius: 8;
 							thickness: 2) asElement
-							background: BrGlamorousColors errorBackgroundColor ] ]
+							background: BlTheme default status errorBackgroundColor ] ]
 			width: 35;
 		column: 'Name'
 			text: [ :aFileReference | 
