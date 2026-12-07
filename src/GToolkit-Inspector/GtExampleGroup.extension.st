@@ -30,10 +30,10 @@ GtExampleGroup >> buildButtonsContainer: aButtonsContainer listWidget: anElement
 ]
 
 { #category : #'*GToolkit-Inspector' }
-GtExampleGroup >> gtMapFor: aView [
+GtExampleGroup >> gtDependenciesFor: aView [
 	<gtView>
 	^ aView mondrian
-		title: 'Map';
+		title: 'Dependencies';
 		priority: 90;
 		painting: [ :mondrian | self paintMapWith: mondrian ];
 		actionUpdateButtonTooltip: 'Update examples map'
@@ -74,7 +74,7 @@ GtExampleGroup >> paintMapWith: m [
 			pane
 				addChild: (BrLabel new
 						text: assoc key name;
-						aptitude: (BrGlamorousLabelAptitude new foreground: Color gray);
+						aptitude: BrGlamorousMetadataLabelAptitude new;
 						margin: (BlInsets bottom: 10)).
 			pane addChild: default.
 			pane ];
@@ -89,14 +89,13 @@ GtExampleGroup >> paintMapWith: m [
 						constraintsDo: [ :c | 
 							c horizontal fitContent.
 							c vertical fitContent ];
-						border: (BlBorder paint: Color black width: 2);
+						border: (BlBorder paint: anElement theme default subtleBorderColor width: 2);
 						background: anExample color;
 						size: 20 @ 20;
 						when: BlClickEvent
 							do: [ :anEvent | anEvent target phlow spawnObject: anExample ];
 						aptitude: (BrGlamorousWithExplicitTooltipAptitude new
 								preferredChildWeight: 0.5;
-								"withKeepAllCacheCleaner;"
 								content: [ :aMenuModel | 
 									| aCoderElement |
 									aCoderElement := ((GtPharoMethodCoder forExample: anExample)
@@ -106,13 +105,14 @@ GtExampleGroup >> paintMapWith: m [
 												do: [ :e | anElement phlow spawnPreviousEvent: e ].
 									aCoderElement background: aCoderElement theme default contentBackground.
 									aCoderElement properties fontSizeEm: 0.75.
-									aCoderElement exact: 500@400.
-									aCoderElement addAptitude: (BrGlamorousPopoverPinnableAptitude new
-										menuModel: aMenuModel;
-										withResizers;
-										withAllPinActions) ];
+									aCoderElement exact: 500 @ 400.
+									aCoderElement
+										addAptitude: (BrGlamorousPopoverPinnableAptitude new
+												menuModel: aMenuModel;
+												withResizers;
+												withAllPinActions) ];
 								showDelay: 100 milliSeconds;
-								hideDelay: 200 milliSeconds).
+								hideDelay: 100 milliSeconds).	"withKeepAllCacheCleaner;"
 					aHandler := [ :anAnnouncement | 
 						anElement
 							enqueueTask: (BlTaskAction new action: [ anElement background: anExample color ]) ].
@@ -135,13 +135,15 @@ GtExampleGroup >> paintMapWith: m [
 		fromNearestTightCircle;
 		toNearestTightCircle;
 		stencil: [ :each | 
-			BlParabollaArcElement new
+			| arc |
+			arc := BlParabollaArcElement new.
+			arc
 				curvatureFraction: 0.1;
 				preventMouseEvents;
-				border: (BlBorder paint: (Color gray alpha: 0.2) width: 2);
+				border: (BlBorder paint: arc theme default subtleBorderColor width: 2);
 				toHead: (BlArrowheadSimpleArrow new
 						border: (BlBorder builder
-								paint: (Color gray alpha: 0.2);
+								paint: arc theme default subtleBorderColor;
 								width: 2;
 								build)) ];
 		connect: all toAll: #directDependencies.
