@@ -1,19 +1,6 @@
 Extension { #name : #RGMethodDefinition }
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
-RGMethodDefinition >> asGtPharoMethodCoder [
-	"It is assumed that users wants to see the actual method in all cases."
-	|methodCoder|
-	
-	methodCoder := GtPharoMethodCoder forSmallMethod: 
-		(self method ifNil: [ self ]).
-	self hasGtHighlighter ifTrue: [	
-		methodCoder highlighter: self gtHighlighter ].
-						
-	^ methodCoder 
-]
-
-{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 RGMethodDefinition >> gtActionInspectCompiledMethodFor: anAction [
 	<gtAction>
 	

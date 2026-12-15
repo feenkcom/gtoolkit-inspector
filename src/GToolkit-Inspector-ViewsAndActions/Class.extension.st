@@ -47,22 +47,6 @@ Class >> gtClassVariablesFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
-Class >> gtDefinitionFor: aView [
-
-	<gtView>
-	<gtClassView>
-	^ aView explicit 
-		title: 'Definition';
-		priority: 20;
-		stencil: [
-			| aCoder anElement |
-			aCoder := GtPharoBehaviorDefinitionSnippetCoder forBehavior: self.
-			aCoder subscribeToSystem.
-			anElement := aCoder asExpandedOnlyElement vFitContentLimited.
-			anElement ]
-]
-
-{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 Class >> gtInstanceSlotsFor: aView [
 	<gtView>
 	^ aView columnedList
@@ -72,23 +56,6 @@ Class >> gtInstanceSlotsFor: aView [
 		column: 'Slot' text: #name;
 		column: 'Type' text: [:each | each class name ];
 		column: 'Defining class' text: [:each | each definingClass name ]
-]
-
-{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
-Class >> gtMethodsFor: aView [
-	<gtView>
-	^ aView explicit
-		title: 'Methods';
-		priority: 2;
-		stencil: [ 
-			| methodsCoder methodsCoderViewModel |
-			methodsCoder := GtPharoStreamingMethodsCoder forBehavior: self.
-			methodsCoderViewModel := GtPharoStreamingMethodsCoderViewModel new
-				streamingCodersModel: methodsCoder;
-				shouldExpandByDefault: false;
-				shouldHaveHeaderByDefault: true.
-			GtPharoStreamingMethodsCoderElement new
-				streamingCodersViewModel: methodsCoderViewModel ]
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }

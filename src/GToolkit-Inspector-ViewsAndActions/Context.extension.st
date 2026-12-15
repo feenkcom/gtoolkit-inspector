@@ -1,20 +1,6 @@
 Extension { #name : #Context }
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
-Context >> gtSourceFor: aView [
-	<gtView>
-	self method ifNil: [ ^ aView empty ].
-	
-	^ aView explicit
-		title: 'Source';
-		priority: 10;
-		actionButtonIcon: BrGlamorousVectorIcons browse
-			tooltip: 'Browse method'
-			action: [ self gtBrowse ];
-		stencil: [ (GtPharoMethodContextCoder forContext: self session: nil) asExpandedOnlyElement vFitContentLimited ]
-]
-
-{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 Context >> gtStackFor: aView [
 	<gtView>
 	^ aView tree
