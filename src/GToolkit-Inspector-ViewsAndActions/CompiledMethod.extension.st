@@ -71,16 +71,6 @@ CompiledMethod >> gtSpecificSizeInMemory [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
-CompiledMethod >> gtViewNodesExplanationWithLinksFor: aView [
-	<gtView>
-	
-	^ aView explicit
-		title: 'Syntax explanation' translated;
-		priority: 35;
-		stencil: [ GtPharoSyntaxExplainer new forMethod: self ].
-]
-
-{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 CompiledMethod >> gtViewPragmasFor: aView [
 	<gtView>
 	^ aView list
