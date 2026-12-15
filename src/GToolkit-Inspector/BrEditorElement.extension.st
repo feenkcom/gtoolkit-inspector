@@ -1,24 +1,6 @@
 Extension { #name : #BrEditorElement }
 
 { #category : #'*GToolkit-Inspector' }
-BrEditorElement >> gtAttributesTreeFor: aView [
-	<gtView>
-	^ (self editor text attributeRuns gtTreeFor: aView) 
-		title: 'Attributes';
-		priority: 4
-]
-
-{ #category : #'*GToolkit-Inspector' }
-BrEditorElement >> gtEditorElementsFor: aView [
-	<gtView>
-	^ aView mondrian
-		title: 'Elements';
-		priority: 1;
-		actionUpdateButton;
-		painting: [ :mondrian | self paintEditorElementsWith: mondrian ]
-]
-
-{ #category : #'*GToolkit-Inspector' }
 BrEditorElement >> paintEditorElementsWith: mondrian [
 	self forceLayout.
 	mondrian nodes

@@ -35,28 +35,3 @@ Collection >> gtCreateViewSourceFor: aGtViewCreator [
 	aGtViewCreator
 		source: (template format: bindings)
 ]
-
-{ #category : #'*GToolkit-Inspector' }
-Collection >> gtDisplayOn: stream [
-	self printNameOn: stream.
-	stream
-		space;
-		nextPut: $[;
-		print: self size;
-		nextPutAll: (' item' asPluralBasedOn: self size);
-		nextPut: $];
-		space.
-	self size <= self gtCollectionSizeThreshold 
-		ifTrue: [ self printElementsOn: stream ]
-]
-
-{ #category : #'*GToolkit-Inspector' }
-Collection >> gtItemsFor: aView [
-	<gtView>
-	^ aView columnedList
-		title: 'Items' translated;
-		priority: 50;
-		items: [ self asOrderedCollection ];
-		column: 'Item' text: [ :eachItem | eachItem gtDisplayText ];
-		actionUpdateButtonTooltip: 'Update item list'
-]

@@ -12,11 +12,6 @@ CleanBlockClosure >> gtSpecificSizeInMemory [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-CleanBlockClosure >> gtSpecificSizeInMemoryStringLiteralsOnly [
-	^ self compiledBlock gtSpecificSizeInMemoryStringLiteralsOnly
-]
-
-{ #category : #'*GToolkit-Inspector' }
 CleanBlockClosure >> gtStringLiteralsSizeInMemoryCountingOnceIn: aSetOfLiterals [
 	^ self compiledBlock gtStringLiteralsSizeInMemoryCountingOnceIn: aSetOfLiterals
 

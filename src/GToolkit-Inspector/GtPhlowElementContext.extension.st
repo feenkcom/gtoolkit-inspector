@@ -6,17 +6,6 @@ GtPhlowElementContext >> copyToClipboard: aString [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-GtPhlowElementContext >> gtLiveFor: aView [
-	<gtView>
-	self element ifNil: [ ^ aView empty ].
-	^ aView forward
-		title: 'Element';
-		priority: 1;
-		object: [ self element ];
-		view: #gtLiveFor:
-]
-
-{ #category : #'*GToolkit-Inspector' }
 GtPhlowElementContext >> gtOverview [
 	^ {GtPhlowOverviewItem new
 			name: 'Is view title';
@@ -103,31 +92,4 @@ GtPhlowElementContext >> gtOverview [
 			name: 'Context menu anchor element''s first parent with view content';
 			secureValue: [ self contextMenuAnchorElementFirstParentWithViewContent ];
 			ifExceptionValueDescription: [ :anException | 'Not found' asRopedText foreground: BrGlamorousColors disabledButtonTextColor ]}
-]
-
-{ #category : #'*GToolkit-Inspector' }
-GtPhlowElementContext >> gtOverviewFor: aView [
-	<gtView>
-	^ aView columnedTree
-		title: 'Overview';
-		priority: 0;
-		items: [ self gtOverview ];
-		children: [ :anOverview |
-			(anOverview value isKindOf: BlElement)
-				ifTrue: [ anOverview value phlow gtOverview ]
-				ifFalse: [ #() ] ];
-		column: 'Name' text: #name weight: 1.5;
-		column: 'Description' text: #description;
-		send: #value
-]
-
-{ #category : #'*GToolkit-Inspector' }
-GtPhlowElementContext >> gtPhlowViewFor: aView [
-	<gtView>
-	self entity ifNil: [ ^ aView empty ].
-	^ aView forward
-		title: 'Entity';
-		priority: 2;
-		object: [ self entity ];
-		view: #gtLiveFor:
 ]

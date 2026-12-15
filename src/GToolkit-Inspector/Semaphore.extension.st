@@ -1,13 +1,6 @@
 Extension { #name : #Semaphore }
 
 { #category : #'*GToolkit-Inspector' }
-Semaphore >> gtDisplayOn: aStream [
-
-	self printOn: aStream.
-	
-]
-
-{ #category : #'*GToolkit-Inspector' }
 Semaphore >> printOn: aStream [
 	<gtPharoPatch: #Pharo>
 	

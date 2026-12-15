@@ -65,6 +65,8 @@ BaselineOfGToolkitInspector >> baseline: spec [
 	spec
 		for: #common
 		do: [ spec
+				baseline: 'GToolkitInspector'
+					with: [ spec repository: 'github://feenkcom/gtoolkit-inspector:main/src' ];
 				baseline: 'GToolkitPager'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-pager:main/src' ];
 				baseline: 'Filewatcher'
@@ -81,11 +83,9 @@ BaselineOfGToolkitInspector >> baseline: spec [
 					with: [ spec repository: 'github://feenkcom/pharo-unicode/src' ].
 
 			spec
-				package: 'GToolkit-Inspector'
-				with: [ spec
-						requires: #(
-							'Filewatcher' 'GToolkitPager' 'GToolkitSpotter' 'GToolkitCompleter'
-							'GToolkit4Pharo' 'GToolkitExamples' 'Unicode') ].
-							
-	 ]
+				package: 'GToolkit-Inspector-DisplayMethods'
+					with: [ spec requires: #('GToolkitInspector') ];
+				package: 'GToolkit-Inspector-ViewsAndActions'
+					with: [ spec
+							requires: #('GToolkitInspector' 'Filewatcher' 'GToolkitPager' 'GToolkitSpotter' 'GToolkitCompleter' 'GToolkit4Pharo' 'GToolkitExamples' 'Unicode') ] ]
 ]

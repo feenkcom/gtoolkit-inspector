@@ -30,16 +30,6 @@ GtExampleGroup >> buildButtonsContainer: aButtonsContainer listWidget: anElement
 ]
 
 { #category : #'*GToolkit-Inspector' }
-GtExampleGroup >> gtDependenciesFor: aView [
-	<gtView>
-	^ aView mondrian
-		title: 'Dependencies';
-		priority: 90;
-		painting: [ :mondrian | self paintMapWith: mondrian ];
-		actionUpdateButtonTooltip: 'Update examples map'
-]
-
-{ #category : #'*GToolkit-Inspector' }
 GtExampleGroup >> paintMapWith: m [
 	| grouped all local |
 	local := self examples select: #isMethodDefined.

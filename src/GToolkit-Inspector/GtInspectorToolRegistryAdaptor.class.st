@@ -42,5 +42,5 @@ GtInspectorToolRegistryAdaptor class >> registerToolsOn: aToolRegistry [
 { #category : #'tools registry' }
 GtInspectorToolRegistryAdaptor class >> unregister [
 	<script>
-	StInspector register
+	"StInspector register"
 ]

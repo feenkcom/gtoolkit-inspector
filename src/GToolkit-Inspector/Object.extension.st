@@ -1,12 +1,6 @@
 Extension { #name : #Object }
 
 { #category : #'*GToolkit-Inspector' }
-Object >> gtDisplayOn: stream [
-	"This offers a means to customize how the object is shown in the GlamorousToolkit UI"
-	^ self printOn: stream
-]
-
-{ #category : #'*GToolkit-Inspector' }
 Object >> gtDisplayString [
     "This offers a means to customize how the object is shown in the GlamorousToolkit UI.
     Do not override this method. Override gtDisplayOn: instead"
@@ -64,23 +58,6 @@ Object >> gtInspectorVariableValuePairs [
 	bindings := OrderedCollection new.
 	self gtInspectorVariableNodesIn: bindings.
 	^ bindings collect: [ :aNode | aNode key -> aNode value ]
-]
-
-{ #category : #'*GToolkit-Inspector' }
-Object >> gtLiveFor: aView [
-	"I am a utility method that can be useful for polymorphic purposes"
-	^ self gtPrintFor: aView
-]
-
-{ #category : #'*GToolkit-Inspector' }
-Object >> gtPrintFor: aView [
-	<gtView>
-	^ aView textEditor
-		title: 'Print';
-		priority: 110;
-		aptitude: BrGlamorousCodeEditorAptitude;
-		text: [ self printString asRopedText ];
-		actionUpdateButton
 ]
 
 { #category : #'*GToolkit-Inspector' }

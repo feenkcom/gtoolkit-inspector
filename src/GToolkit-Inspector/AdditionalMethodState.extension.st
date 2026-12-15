@@ -1,18 +1,6 @@
 Extension { #name : #AdditionalMethodState }
 
 { #category : #'*GToolkit-Inspector' }
-AdditionalMethodState >> gtPropertiesFor: aView [
-	<gtView>
-	^ aView columnedList 
-		title: 'Properties';
-		priority: 1;
-		items: [ self properties associations ];
-		column: 'Property' text: #key;
-		column: 'Value' text: #value;
-		send: #value
-]
-
-{ #category : #'*GToolkit-Inspector' }
 AdditionalMethodState >> gtSpecificSizeInMemory [
 	"Include the pragmas (and their arguments array) and the associations that store properties.
 	Property values are not included, as they are mostly shared objects (packages, trait compositions, booleans)."
