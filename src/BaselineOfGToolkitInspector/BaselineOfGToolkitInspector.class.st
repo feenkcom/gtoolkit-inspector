@@ -64,28 +64,29 @@ BaselineOfGToolkitInspector >> baseline: spec [
 	<baseline>
 	spec for: #'common' do: [
 		spec
-			baseline: 'GToolkitPager' with: [
-				spec repository: 'github://feenkcom/gtoolkit-pager:v0.9.274/src' ].
+			baseline: 'GToolkitInspectorCore' with: [
+				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.421/src' ].
 		spec
 			baseline: 'Filewatcher' with: [
 				spec repository: 'github://feenkcom/filewatcher:v0.6.35/src' ].
 		spec
 			baseline: 'GToolkitSpotter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-spotter:v0.9.229/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-spotter:v0.9.230/src' ].
 		spec
 			baseline: 'GToolkitCompleter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.228/src' ].
-		spec
-			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.412/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.229/src' ].
 		spec
 			baseline: 'GToolkitExamples' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.161/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.162/src' ].
 		spec
 			baseline: 'Unicode' with: [
 				spec repository: 'github://feenkcom/pharo-unicode:6009624954a01d2febc984c854581e02834c2d2b/src' ].
 
-		spec package: 'GToolkit-Inspector' with: [
-			spec requires: #(#Filewatcher #GToolkitPager #GToolkitSpotter #GToolkitCompleter #GToolkit4Pharo #GToolkitExamples #Unicode) ].
+		spec package: 'GToolkit-Inspector-DisplayMethods' with: [
+			spec requires: #(#GToolkitInspectorCore) ].
+		spec package: 'GToolkit-Inspector-ViewsAndActions' with: [
+			spec requires: #(#GToolkitInspectorCore #Filewatcher #GToolkitSpotter #GToolkitCompleter #GToolkitExamples #Unicode) ].
+		spec package: 'GToolkit-Inspector-Examples' with: [
+			spec requires: #(#'GToolkit-Inspector-DisplayMethods' #'GToolkit-Inspector-ViewsAndActions') ].
 	]
 ]
