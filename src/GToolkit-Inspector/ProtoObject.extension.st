@@ -36,11 +36,6 @@ ProtoObject >> gtIconName [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-ProtoObject >> gtInspect [ 
-	^ (GtInspector openOn: self) maximized
-]
-
-{ #category : #'*GToolkit-Inspector' }
 ProtoObject >> gtInspectorIcon [
 	^ nil
 ]
