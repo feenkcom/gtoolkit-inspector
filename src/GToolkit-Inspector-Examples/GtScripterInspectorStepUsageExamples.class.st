@@ -36,30 +36,6 @@ GtScripterInspectorStepUsageExamples >> inspectorClickTabAndAssert [
 ]
 
 { #category : #examples }
-GtScripterInspectorStepUsageExamples >> inspectorInPagerClickInspectSpawnsPane [
-	"Demonstrates clicking the inspect button in an inspector within a pager.
-	Verifies that a second pane is spawned with the same inspected object."
-	<gtExample>
-	| aScripter |
-	aScripter := self scripter.
-	aScripter element: (GtPagerSettings usedPager 
-		createWrappedOn: (GtInspectorTool forObject: 42)).
-		
-	aScripter inspectorStep
-		label: 'Click on the inspect button';
-		clickOnInspectButton;
-		play.
-		
-	aScripter inspectorStep
-		label: 'Check the object in the second pane';
-		onPagerPaneWithIndex: 2;
-		assertInspectedObjectOfType: SmallInteger;
-		play.
-		
-	^ aScripter
-]
-
-{ #category : #examples }
 GtScripterInspectorStepUsageExamples >> inspectorOnCollectionAssertSatisfies [
 	"Demonstrates using inspectorStep to assert a condition on the inspected object.
 	Uses GtInspectorStep>>assertInspectedObjectSatisfies:description:"

@@ -83,5 +83,8 @@ BaselineOfGToolkitInspector >> baseline: spec [
 					with: [ spec requires: #('GToolkitInspectorCore') ];
 				package: 'GToolkit-Inspector-ViewsAndActions'
 					with: [ spec
-							requires: #('GToolkitInspectorCore' 'Filewatcher' 'GToolkitSpotter' 'GToolkitCompleter' 'GToolkitExamples' 'Unicode') ] ]
+							requires: #('GToolkitInspectorCore' 'Filewatcher' 'GToolkitSpotter' 'GToolkitCompleter' 'GToolkitExamples' 'Unicode') ];
+				package: 'GToolkit-Inspector-Examples'
+					with: [ spec
+							requires: #('GToolkit-Inspector-DisplayMethods' 'GToolkit-Inspector-ViewsAndActions') ] ]
 ]
