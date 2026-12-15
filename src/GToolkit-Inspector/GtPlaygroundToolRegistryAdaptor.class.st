@@ -50,5 +50,5 @@ GtPlaygroundToolRegistryAdaptor class >> title [
 { #category : #'tools registry' }
 GtPlaygroundToolRegistryAdaptor class >> unregister [
 	<script>
-	StPlayground register
+	"StPlayground register"
 ]

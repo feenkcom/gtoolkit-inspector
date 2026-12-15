@@ -153,6 +153,11 @@ BlElement >> gtParentsFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+BlElement >> gtPreviewElement [
+	^ GtInspectorPreviewElement new previewedElement: self
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 BlElement >> gtPreviewFor: aView [
 	<gtView>
 	

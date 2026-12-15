@@ -9,15 +9,6 @@ AbstractFileReference >> gtChildren [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-AbstractFileReference >> gtDefaultInspectorTool [
-	^ (self exists and: [ self isDirectory and: [ self path isNetworkPath not ] ])
-		ifTrue: [ GtPhlowCompositeTool new
-				addTool: super gtDefaultInspectorTool;
-				addTool: (GtFileBrowserFolderTool forFolder: self) ]
-		ifFalse: [ super gtDefaultInspectorTool ]
-]
-
-{ #category : #'*GToolkit-Inspector' }
 AbstractFileReference >> gtSaveContents: newContents [
 	| newFile |
 	newFile := self , 'new'.

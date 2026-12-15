@@ -14,18 +14,6 @@ GtFileUtility class >> imageElementFromBytes: theBytes named: aFileName [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-GtFileUtility class >> imageFromFromFileReference: aFileReference [
-	<return: #Form> 
-	| buffer |
-
-	buffer := aFileReference binaryReadStreamDo: [ :s | s upToEnd ].
-	^ (SkiaImage 
-		fromBuffer: buffer 
-		start: 0 
-		end: buffer size - 1) asForm
-]
-
-{ #category : #'*GToolkit-Inspector' }
 GtFileUtility class >> svgElementFromFileReference: aFileReference [
 	"It returns a text editor if an unsupported image"
 	<return: #BlElement> 

@@ -1,6 +1,11 @@
 Extension { #name : #GtPhlowElementContext }
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+GtPhlowElementContext >> copyToClipboard: aString [
+	Clipboard clipboardText: aString
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 GtPhlowElementContext >> gtLiveFor: aView [
 	<gtView>
 	self element ifNil: [ ^ aView empty ].

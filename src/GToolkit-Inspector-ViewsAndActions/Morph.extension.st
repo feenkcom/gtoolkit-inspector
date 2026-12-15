@@ -1,6 +1,11 @@
 Extension { #name : #Morph }
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+Morph >> gtInspectorIcon [
+	^ self class iconNamed: self class systemIconName
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 Morph >> gtMorphFor: aView [
 	<gtView>
 	^ aView explicit

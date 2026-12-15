@@ -1,6 +1,6 @@
 Extension { #name : #TestCaseStarted }
 
-{ #category : #'*GToolkit-Inspector' }
+{ #category : #'*GToolkit-Inspector-DisplayMethods' }
 TestCaseStarted >> printOn: aStream [
 	<gtPharoPatch: #Pharo>
 	

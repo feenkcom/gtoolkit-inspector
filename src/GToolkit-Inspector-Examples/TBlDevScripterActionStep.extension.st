@@ -1,6 +1,6 @@
 Extension { #name : #TBlDevScripterActionStep }
 
-{ #category : #'*GToolkit-Inspector' }
+{ #category : #'*GToolkit-Inspector-Examples' }
 TBlDevScripterActionStep >> inspectorStep [
 	<scripterActionStep>
 	^ self

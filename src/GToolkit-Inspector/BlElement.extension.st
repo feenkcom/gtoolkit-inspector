@@ -24,8 +24,3 @@ BlElement >> gtCreateViewSourceFor: aGtViewCreator [
 	aGtViewCreator
 		source: (template format: bindings)
 ]
-
-{ #category : #'*GToolkit-Inspector' }
-BlElement >> gtPreviewElement [
-	^ GtInspectorPreviewElement new previewedElement: self
-]
