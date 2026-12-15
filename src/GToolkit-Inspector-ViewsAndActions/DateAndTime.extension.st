@@ -87,6 +87,11 @@ DateAndTime >> gtPreviewFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+DateAndTime >> gtSpecificSizeInMemory [
+	^ self sizeInMemory + offset sizeInMemory
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 DateAndTime >> gtViewDetailsIn: composite [
 	<gtView>
 	^ composite columnedList

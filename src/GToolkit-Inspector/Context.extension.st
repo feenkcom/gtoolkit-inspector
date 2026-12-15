@@ -17,29 +17,3 @@ Context >> gtInspectorVariableNodesIn: aCollection [
 	aCollection addAll: tempVariableValueNodes.
 	super gtInspectorVariableNodesIn: aCollection
 ]
-
-{ #category : #'*GToolkit-Inspector' }
-Context >> gtVariables [
-	| aCollection |
-	aCollection := OrderedCollection new.
-
-	 GtPhlowOverviewItem new
-	 	name: 'self';
-	 	value: self receiver;
-	 	toCollection: aCollection.
-
-	self tempNames
-		do: [ :aTempName | 
-			| anAssoc |
-			anAssoc := GtPhlowOverviewItem new
-					name: aTempName;
-					secureValue: [ self tempNamed: aTempName ];
-					ifExceptionValueDescription: [ :anException | 
-						('Cannot read "{1}": {2}'
-							format: {aTempName.
-									anException}) asRopedText
-							foreground: BrGlamorousColors errorBackgroundColor ];
-					toCollection: aCollection ].
-
-	^ aCollection
-]

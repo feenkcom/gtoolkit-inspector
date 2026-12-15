@@ -12,3 +12,9 @@ PackageTag >> gtDefinedClassesFor: aView [
 		column: 'Name' text: [ :aRing | aRing name ];
 		column: 'Category' text: [ :aRing | aRing category ]
 ]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+PackageTag >> gtSpecificSizeInMemory [
+	^ self sizeInMemory 
+		+ classes gtSpecificSizeInMemory
+]

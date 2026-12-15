@@ -1,6 +1,18 @@
 Extension { #name : #Process }
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+Process >> gtName [
+	<return: #BlRope>
+	| aText |
+	aText := (name ifNil: [ '' ] ifNotNil: [ :v | v asString ]) asRopedText.
+	aText append: ' ' asRopedText.
+	aText
+		append: (suspendedContext asString asRopedText
+				foreground: BrGlamorousColors disabledButtonTextColor).
+	^ aText
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 Process >> gtPSKeysFor: aView [
 	<gtView>
 	^ aView columnedList

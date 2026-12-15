@@ -31,11 +31,6 @@ ProtoObject >> gtDisplayText [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-ProtoObject >> gtIcon [
-	^ BrGlamorousVectorIcons empty
-]
-
-{ #category : #'*GToolkit-Inspector' }
 ProtoObject >> gtIconName [
 	^ #empty
 ]

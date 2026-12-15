@@ -1,6 +1,6 @@
 Extension { #name : #Behavior }
 
-{ #category : #'*GToolkit-Inspector' }
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 Behavior >> gtSpecificSizeInMemory [
 	^ self sizeInMemory 
 		+ (layout 

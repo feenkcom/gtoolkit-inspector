@@ -12,6 +12,15 @@ Package >> gtDefinedClassesFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+Package >> gtSpecificSizeInMemory [
+	^ self sizeInMemory 
+		+ extensionSelectors gtSpecificSizeInMemory
+		+ (extensionSelectors sumNumbers: [:each | each gtSpecificSizeInMemory])
+		+ tags gtSpecificSizeInMemory
+		+ (tags sumNumbers: [:each | each gtSpecificSizeInMemory])
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 Package >> gtTagsFor: aView [
 	<gtView>
 	self tags ifEmpty: [ ^ aView empty ].

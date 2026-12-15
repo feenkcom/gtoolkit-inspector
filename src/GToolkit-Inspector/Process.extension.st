@@ -12,18 +12,6 @@ Process >> gtInvocatedByElementPreviewFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-Process >> gtName [
-	<return: #BlRope>
-	| aText |
-	aText := (name ifNil: [ '' ] ifNotNil: [ :v | v asString ]) asRopedText.
-	aText append: ' ' asRopedText.
-	aText
-		append: (suspendedContext asString asRopedText
-				foreground: BrGlamorousColors disabledButtonTextColor).
-	^ aText
-]
-
-{ #category : #'*GToolkit-Inspector' }
 Process >> gtShortName [
 	^ name 
 		ifNil: [ suspendedContext asString ] 

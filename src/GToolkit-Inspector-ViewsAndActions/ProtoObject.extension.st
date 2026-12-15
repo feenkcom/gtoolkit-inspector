@@ -82,6 +82,11 @@ ProtoObject >> gtActionObjectDropdownFor: anAction [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+ProtoObject >> gtIcon [
+	^ BrGlamorousVectorIcons empty
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 ProtoObject >> gtInspectorVariableNodesIn: aCollection [
 	 self class allSlots do: [ :slot | 
 	 	aCollection add: (GtInspectorProtoObjectNode 

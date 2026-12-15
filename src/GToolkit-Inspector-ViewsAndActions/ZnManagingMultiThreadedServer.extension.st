@@ -42,6 +42,18 @@ ZnManagingMultiThreadedServer >> gtOptionsFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+ZnManagingMultiThreadedServer >> gtOverview [
+	^ {
+		{ 'running' . self isRunning . process }.
+		{ 'listening' . self isListening . serverSocket }.
+		{ 'port' . self port }.
+		{ 'local url' . self localUrl }.
+		{ 'delegate' . self delegate }.
+		{ 'log level' . logLevel }
+	}
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 ZnManagingMultiThreadedServer >> gtOverviewFor: aView [
 	<gtView>
 	^ aView columnedList 

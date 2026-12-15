@@ -90,3 +90,11 @@ Class >> gtMethodsFor: aView [
 			GtPharoStreamingMethodsCoderElement new
 				streamingCodersViewModel: methodsCoderViewModel ]
 ]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+Class >> gtSpecificSizeInMemory [
+	^ super gtSpecificSizeInMemory 
+		+ ((subclasses ifNil: [ 0 ] ifNotNil: [ subclasses sizeInMemory ]))
+		+ ((classPool ifNil: [ 0 ] ifNotNil: [ classPool gtSpecificSizeInMemory ]))
+		+ ((sharedPools ifNil: [ 0 ] ifNotNil: [ sharedPools gtSpecificSizeInMemory ]))
+]

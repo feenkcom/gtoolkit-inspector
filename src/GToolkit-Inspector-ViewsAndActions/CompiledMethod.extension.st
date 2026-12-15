@@ -54,6 +54,15 @@ CompiledMethod >> gtPropertiesFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+CompiledMethod >> gtSizeInMemoryCountingLiteralsOnceIn: aSetOfLiterals [
+	^ (super gtSizeInMemoryCountingLiteralsOnceIn: aSetOfLiterals)
+		+ (self penultimateLiteral isMethodProperties
+				ifTrue: [ self penultimateLiteral gtSpecificSizeInMemory ]
+				ifFalse: [ 0 ])
+
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 CompiledMethod >> gtSourceCodeFor: aView [
 	<gtView>
 	^ aView explicit
@@ -68,6 +77,14 @@ CompiledMethod >> gtSourceCodeFor: aView [
 						withHeader;
 						expanded: true;
 						asExpandedOnlyElement) vFitContentLimited ].
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+CompiledMethod >> gtSpecificSizeInMemory [
+	^ super gtSpecificSizeInMemory
+		+ (self penultimateLiteral isMethodProperties
+				ifTrue: [ self penultimateLiteral gtSpecificSizeInMemory ]
+				ifFalse: [ 0 ])
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }

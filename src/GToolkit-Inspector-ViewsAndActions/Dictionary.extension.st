@@ -144,3 +144,10 @@ Dictionary >> gtKeysFor: aView [
 		priority: 5;
 		items: [ self keys ]
 ]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+Dictionary >> gtSpecificSizeInMemory [
+	^ super gtSpecificSizeInMemory 
+		+ (self associations sumNumbers: [ :assoc | 
+			assoc sizeInMemory ])
+]

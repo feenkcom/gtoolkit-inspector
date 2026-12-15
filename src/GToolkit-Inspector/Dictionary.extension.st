@@ -30,10 +30,3 @@ Dictionary >> gtCreateViewSourceFor: aGtViewCreator [
 	aGtViewCreator
 		source: (template format: bindings)
 ]
-
-{ #category : #'*GToolkit-Inspector' }
-Dictionary >> gtSpecificSizeInMemory [
-	^ super gtSpecificSizeInMemory 
-		+ (self associations sumNumbers: [ :assoc | 
-			assoc sizeInMemory ])
-]

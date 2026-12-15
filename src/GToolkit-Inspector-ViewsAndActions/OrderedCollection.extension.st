@@ -28,3 +28,8 @@ OrderedCollection >> gtItemsFor: aView [
 						self removeAt: anIndentifier ].
 					currentAction phlow fireViewUpdateWish ]} ]
 ]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+OrderedCollection >> gtSpecificSizeInMemory [
+	^ self sizeInMemory + array sizeInMemory
+]

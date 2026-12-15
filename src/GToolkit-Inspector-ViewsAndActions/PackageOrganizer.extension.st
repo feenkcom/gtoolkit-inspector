@@ -9,3 +9,10 @@ PackageOrganizer >> gtPackagesFor: aView [
 		items: [ self packages sorted ];
 		itemText: #name
 ]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+PackageOrganizer >> gtSpecificSizeInMemory [
+	^ self sizeInMemory 
+		+ packages gtSpecificSizeInMemory
+		+ (packages sumNumbers: [:each | each gtSpecificSizeInMemory])
+]

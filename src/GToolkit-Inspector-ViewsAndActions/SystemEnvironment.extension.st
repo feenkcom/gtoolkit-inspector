@@ -1,6 +1,6 @@
 Extension { #name : #SystemEnvironment }
 
-{ #category : #'*GToolkit-Inspector' }
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 SystemEnvironment >> gtSpecificSizeInMemory [
 	^ super gtSpecificSizeInMemory 
 		+ cachedClassNames gtSpecificSizeInMemory 

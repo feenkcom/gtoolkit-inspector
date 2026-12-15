@@ -1,6 +1,11 @@
 Extension { #name : #Boolean }
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+Boolean >> gtColoredText [
+	^ self printString asRopedText
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 Boolean >> gtLiveFor: aView [
 	<gtView>
 	^ aView explicit

@@ -12,6 +12,8 @@ BaselineOfGToolkitInspectorCore >> baseline: spec [
 		do: [ spec
 				baseline: 'Brick'
 					with: [ spec repository: 'github://feenkcom/Brick:main/src' ];
+				baseline: 'GToolkitPhlow'
+					with: [ spec repository: 'github://feenkcom/gtoolkit-phlow:main/src' ];
 				baseline: 'GToolkitPager'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-pager:main/src' ];
 				baseline: 'Filewatcher'
@@ -27,5 +29,7 @@ BaselineOfGToolkitInspectorCore >> baseline: spec [
 				baseline: 'Unicode'
 					with: [ spec repository: 'github://feenkcom/pharo-unicode/src' ].
 
-			spec package: 'GToolkit-Inspector' with: [ spec requires: #('Brick') ] ]
+			spec
+				package: 'GToolkit-Inspector'
+				with: [ spec requires: #('Brick' 'GToolkitPhlow') ] ]
 ]
