@@ -39,21 +39,6 @@ RGMethodDefinition >> gtMethodCodersFor: aView [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
-RGMethodDefinition >> gtSourceFor: aView [
-	<gtView>
-	<gtToolView>
-	
-	^ aView explicit
-		title: 'Source';
-		priority: 5;
-		stencil: [ 
-			self asGtPharoMethodCoder asExpandedOnlyElement vFitContentLimited ];
-		actionButtonIcon: BrGlamorousVectorIcons browse
-			tooltip: 'Browse method'
-			action: [ :aButton | aButton phlow spawnTool: (GtMethodCoderTool compiledMethod: self method) ]
-]
-
-{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 RGMethodDefinition >> gtTreeFor: aView [
 	<gtView>
 	<gtToolView>
