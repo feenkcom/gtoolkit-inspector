@@ -10,8 +10,6 @@ I use {{gtMethod:GtInspectorObject>>#asElementDo:}} to generate the object inspe
 Class {
 	#name : #GtInspector,
 	#superclass : #GtInspectorObjectElement,
-	#traits : 'TGtPagerWindowOpener',
-	#classTraits : 'TGtPagerWindowOpener classTrait',
 	#instVars : [
 		'contentElement',
 		'playgroundElement',

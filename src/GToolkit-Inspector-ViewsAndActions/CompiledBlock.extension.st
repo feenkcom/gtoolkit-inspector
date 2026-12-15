@@ -1,0 +1,15 @@
+Extension { #name : #CompiledBlock }
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+CompiledBlock >> gtSourceFor: aView [
+	<gtView>
+	^ aView forward
+		title: 'Source';
+		priority: 1;
+		object: [ self sourceNode ];
+		view: #gtSourceCodeFor:;
+		actionButtonIcon: BrGlamorousVectorIcons inspect 
+			tooltip: 'Inspect Block' 
+			action: [ :aButton | 
+				aButton phlow spawnObject: self ]
+]

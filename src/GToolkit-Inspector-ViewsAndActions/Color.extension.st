@@ -1,0 +1,44 @@
+Extension { #name : #Color }
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+Color >> gtPreviewFor: aView [
+	<gtView>
+	^ aView explicit
+		title: 'Preview';
+		stencil: [ 
+			| list |
+			list := BrColumnedList new.
+			list margin: (BlInsets all: 10).
+			list items: { 
+				'name:' -> self name .
+				'RGB red:' -> self red .
+				'RGB green:' -> self green .
+				'RGB blue:' -> self blue .
+				'alpha:' -> (self alpha * 100) asInteger .
+				'HSL hue:' -> self hue .
+				'HSL saturation:' -> self hslSaturation .
+				'HSL lightness: ' -> self lightness .
+				'HSV hue:' -> self hue .
+				'HSV saturation:' -> self hsvSaturation .
+				'HSV value:' -> self brightness .
+				'hex:' -> ('#', self asHexString) }.
+			list column title: 'Property'; stencil: [ :assoc | BrColumnCellLabelStencil new text: assoc key asRopedText ].
+			list column title: 'Value'; stencil: [ :assoc | BrColumnCellLabelStencil new text: assoc value asRopedText].
+			BlElement new
+				layout: BlFrameLayout new;
+				constraintsDo: [ :c |
+					c horizontal matchParent.
+					c vertical matchParent ];
+				addChild: (
+					BlElement new
+						aptitude: (BrShadowAptitude new);
+						background: list theme default contentBackground;
+						constraintsDo: [ :c |
+							c frame horizontal alignCenter.
+							c frame vertical alignCenter.
+							c horizontal exact: 300.
+							c vertical fitContent ];
+						layout: BlLinearLayout horizontal;
+						addChild: (BlElement new background: self; constraintsDo: [:c | c vertical matchParent. c horizontal exact: 70 ]);
+						addChild: list) ]
+]
