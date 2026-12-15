@@ -58,13 +58,6 @@ ProtoObject >> gtInspectorTitleString [
 ]
 
 { #category : #'*GToolkit-Inspector' }
-ProtoObject >> gtInspectorVariableNodesIn: aCollection [
-	 self class allSlots do: [ :slot | 
-	 	aCollection add: (GtInspectorProtoObjectNode 
-	 		hostObject: self  index: slot index slotName: slot name) ]
-]
-
-{ #category : #'*GToolkit-Inspector' }
 ProtoObject >> gtViewsFor: aView [
 	"this is the default entry method for retrieving the wrapper view containing all views"
 	^ self gtViewsFor: aView inContext: GtPhlowContext new

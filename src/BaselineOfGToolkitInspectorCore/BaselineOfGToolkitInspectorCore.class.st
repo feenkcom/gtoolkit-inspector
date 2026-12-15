@@ -10,6 +10,8 @@ BaselineOfGToolkitInspectorCore >> baseline: spec [
 	spec
 		for: #common
 		do: [ spec
+				baseline: 'Brick'
+					with: [ spec repository: 'github://feenkcom/Brick:main/src' ];
 				baseline: 'GToolkitPager'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-pager:main/src' ];
 				baseline: 'Filewatcher'
@@ -25,5 +27,5 @@ BaselineOfGToolkitInspectorCore >> baseline: spec [
 				baseline: 'Unicode'
 					with: [ spec repository: 'github://feenkcom/pharo-unicode/src' ].
 
-			spec package: 'GToolkit-Inspector' with: [ spec requires: #() ] ]
+			spec package: 'GToolkit-Inspector' with: [ spec requires: #('Brick') ] ]
 ]

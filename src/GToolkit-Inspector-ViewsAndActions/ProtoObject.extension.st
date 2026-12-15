@@ -82,6 +82,13 @@ ProtoObject >> gtActionObjectDropdownFor: anAction [
 ]
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
+ProtoObject >> gtInspectorVariableNodesIn: aCollection [
+	 self class allSlots do: [ :slot | 
+	 	aCollection add: (GtInspectorProtoObjectNode 
+	 		hostObject: self  index: slot index slotName: slot name) ]
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 ProtoObject >> gtRawFor: aView [
 	<gtView>
 	^ aView columnedTree
