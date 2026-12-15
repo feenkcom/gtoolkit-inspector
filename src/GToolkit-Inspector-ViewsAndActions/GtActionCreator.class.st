@@ -64,15 +64,6 @@ GtActionCreator >> actionSource: aString [
 	actionSource := aString
 ]
 
-{ #category : #private }
-GtActionCreator >> actionSourceAST [
-	^ [ GtPharoParser
-		parse: actionSource
-		startingAt: GtPharoParser startingStateForMethodSequence ]
-		on: Error
-		do: [ :ex | ex return ]
-]
-
 { #category : #initialization }
 GtActionCreator >> createSource [
 	self
