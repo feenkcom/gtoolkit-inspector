@@ -1,18 +1,6 @@
 Extension { #name : #ChangeRecord }
 
 { #category : #'*GToolkit-Inspector-ViewsAndActions' }
-ChangeRecord >> gtActionLoadVersionFor: anAction [
-	<gtAction>
-	
-	^ anAction button 
-		label: 'Load';
-		icon: BrGlamorousVectorIcons accept;
-		tooltip: 'Load this change in the image';
-		priority: 10;
-		action: [ self gtLoadWithUndo ]
-]
-
-{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
 ChangeRecord >> gtSourceFor: aView [
 	<gtView>
 	^ aView textEditor 
