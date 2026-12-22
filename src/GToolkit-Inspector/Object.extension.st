@@ -2,10 +2,10 @@ Extension { #name : #Object }
 
 { #category : #'*GToolkit-Inspector' }
 Object >> gtDisplayString [
-    "This offers a means to customize how the object is shown in the GlamorousToolkit UI.
+	"This offers a means to customize how the object is shown in the GlamorousToolkit UI.
     Do not override this method. Override gtDisplayOn: instead"
 
-    self gtDisplayStringLimitedTo: 1000
+	^ self gtDisplayStringLimitedTo: 1000
 ]
 
 { #category : #'*GToolkit-Inspector' }
