@@ -20,17 +20,7 @@ SmalltalkImage >> gtExamplesContainedFor: aView [
 								ifFalse: [ each ] ]).
 			aList column
 				title: 'Icon' translated;
-				stencil: [ :eachExample :anIndex | 
-					| anElement |
-					anElement := eachExample icon asElement.
-					anElement
-						constraintsDo: [ :c | c padding: (BlInsets top: 2) ];
-						when: BlClickEvent
-							do: [ :anEvent | 
-							eachExample run.
-							anElement background: eachExample icon.
-							anEvent consumed: true.
-							anElement phlow spawnObject: eachExample result returnValue ] ].
+				stencil: [ :eachExample :anIndex | self gtRunnableIconElementFor: eachExample ].
 			aList column
 				title: 'Class' translated;
 				stencil: [ :eachExample :anIndex | 
@@ -49,4 +39,19 @@ SmalltalkImage >> gtExamplesContainedFor: aView [
 					(BrColumnCellLabelStencil matchParent: eachExample resultOrErrorName)
 						asElement constraintsDo: [ :c | c padding: (BlInsets left: 10) ] ].
 			aList ]
+]
+
+{ #category : #'*GToolkit-Inspector-ViewsAndActions' }
+SmalltalkImage >> gtRunnableIconElementFor: anExampleWithResult [
+	| anElement |
+	anElement := anExampleWithResult asIconElement.
+	anElement
+		constraintsDo: [ :c | c margin: (BlInsets top: 2) ];
+		when: BlClickEvent
+			do: [ :anEvent | 
+				anExampleWithResult run.
+				anElement background: anExampleWithResult statusIconColor.
+				anEvent consumed: true.
+				anElement phlow spawnObject: anExampleWithResult result returnValue ].
+	^ anElement
 ]

@@ -2,11 +2,18 @@ Extension { #name : #Object }
 
 { #category : #'*GToolkit-Inspector' }
 Object >> gtDisplayString [
+	"This offers a means to customize how the object is shown in the GlamorousToolkit UI.
+    Do not override this method. Override gtDisplayOn: instead"
+
+	^ self gtDisplayStringLimitedTo: 1000
+]
+
+{ #category : #'*GToolkit-Inspector' }
+Object >> gtDisplayStringLimitedTo: limit [
     "This offers a means to customize how the object is shown in the GlamorousToolkit UI.
     Do not override this method. Override gtDisplayOn: instead"
 
-    | limitedString limit |
-    limit := 1000.
+    | limitedString |
     limitedString := String streamContents: [:s | self gtDisplayOn: s] limitedTo: limit.
     limitedString size < limit ifTrue: [^ limitedString].
     ^ limitedString , ' ...'

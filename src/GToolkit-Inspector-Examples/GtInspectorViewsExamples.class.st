@@ -51,6 +51,39 @@ GtInspectorViewsExamples >> labelViewOfSmallInteger [
 	^ labelView
 ]
 
+{ #category : #examples }
+GtInspectorViewsExamples >> passingExample [
+	<gtExample>
+	<return: #Boolean>
+	^ true
+]
+
+{ #category : #examples }
+GtInspectorViewsExamples >> runnableExampleIcon [
+	<gtExample>
+	<return: #BlElement>
+	| anExampleWithResult anElement aContainer aScripter |
+	anExampleWithResult := (self class >> #passingExample) gtExample
+			asExampleWithResult.
+	anElement := Smalltalk gtRunnableIconElementFor: anExampleWithResult.
+	anElement id: #icon.
+	aContainer := BlElement new
+			size: 100 @ 100;
+			addChild: anElement.
+	aScripter := BlScripter new.
+	aScripter element: aContainer.
+	aScripter click
+		label: 'Run the example';
+		onThisOrDeepChildElementId: #icon;
+		play.
+	self assert: anExampleWithResult result isNotNil.
+	self assert: anExampleWithResult result isSuccess.
+	self
+		assert: anElement background paint color
+		equals: anExampleWithResult statusIconColor asBlBackground paint color.
+	^ aContainer
+]
+
 { #category : #'examples - exceptions' }
 GtInspectorViewsExamples >> sampleWithExceptions [
 	<gtExample>
