@@ -10,10 +10,10 @@ BaselineOfGToolkitInspectorCore >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.237/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.238/src' ].
 		spec
 			baseline: 'GToolkitPhlow' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.280/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.281/src' ].
 
 		spec package: 'GToolkit-Inspector' with: [
 			spec requires: #(#Brick #GToolkitPhlow) ].
