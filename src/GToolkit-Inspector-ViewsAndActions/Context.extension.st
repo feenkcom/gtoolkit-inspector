@@ -48,7 +48,7 @@ Context >> gtVariables [
 Context >> gtVariablesFor: aView [
 	<gtView>
 	^ aView columnedList
-		title: 'Context Variables';
+		title: 'Context variables';
 		priority: 20;
 		items: [ self gtVariables ];
 		column: 'Name' text: #name;
