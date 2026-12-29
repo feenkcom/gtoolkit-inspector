@@ -65,16 +65,16 @@ BaselineOfGToolkitInspector >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitInspectorCore' with: [
-				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.436/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-inspector:v0.9.437/src' ].
 		spec
 			baseline: 'Filewatcher' with: [
 				spec repository: 'github://feenkcom/filewatcher:v0.6.35/src' ].
 		spec
 			baseline: 'GToolkitSpotter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-spotter:v0.9.245/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-spotter:v0.9.246/src' ].
 		spec
 			baseline: 'GToolkitCompleter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.242/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.243/src' ].
 		spec
 			baseline: 'GToolkitExamples' with: [
 				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.168/src' ].
